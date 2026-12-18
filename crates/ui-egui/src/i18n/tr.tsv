@@ -1508,7 +1508,7 @@ menu	View	Görünüm
 	Constant?	Sabit mi?
 	Constrained Orbit	Kısıtlı Yörünge
 	Continuous	Sürekli
-	Convert Lines and Arcs to polylines	Çizgileri ve Yayları çoklu çizgilere dönüştür
+	Convert Lines, Arcs and Splines to polylines	Çizgileri, yayları ve spline'ları çoklu çizgilere dönüştür
 	Convert Text to Mtext	Metni Çok Satırlı Metne Dönüştür
 	Coordinate	Koordinat
 	Coordinates	Koordinatlar

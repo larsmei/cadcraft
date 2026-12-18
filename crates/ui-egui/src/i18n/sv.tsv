@@ -1702,7 +1702,7 @@ menu	Modify	Ändra
 	Combine text into a single MTEXT?	Kombinera text till en enda MTEXT?
 	Combine zooms and pans into one undo step?	Kombinera zoomningar och panoreringar till ett ångringssteg?
 	Constant?	Konstant?
-	Convert Lines and Arcs to polylines	Konvertera linjer och bågar till polylinjer
+	Convert Lines, Arcs and Splines to polylines	Konvertera linjer, bågar och splines till polylinjer
 	Create associative array	Skapa associativ array
 	Delete old boundary(s)?	Ta bort gamla gräns(er)?
 	Drafting mode?	Ritläge?

@@ -1727,7 +1727,7 @@ menu	Dimension	Wymiarowanie
 	Command	Polecenie
 	Command Mode	Tryb polecenia
 	Constant?	Stały?
-	Convert Lines and Arcs to polylines	Przekształć linie i łuki w polilinie
+	Convert Lines, Arcs and Splines to polylines	Przekształć linie, łuki i splajny w polilinie
 	Convert Text to Mtext	Przekształć TEXT w MTEXT
 	Could not check for updates.	Nie udało się sprawdzić aktualizacji.
 	Create associative array	Utwórz szyk skojarzony

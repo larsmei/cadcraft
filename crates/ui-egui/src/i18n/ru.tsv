@@ -1568,7 +1568,7 @@ menu	Dimension	Размеры
 	Command	Команда
 	Command Mode	Режим команды
 	Constant?	Постоянный?
-	Convert Lines and Arcs to polylines	Преобразовать отрезки и дуги в полилинии
+	Convert Lines, Arcs and Splines to polylines	Преобразовать отрезки, дуги и сплайны в полилинии
 	Convert Text to Mtext	Преобразовать текст в многострочный
 	Create associative array	Создать ассоциативный массив
 	Create backup copy with each save	Создавать резервную копию при каждом сохранении
