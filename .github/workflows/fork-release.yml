@@ -86,22 +86,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${GITHUB_REF#refs/tags/}"
-          notes=$(cat <<'EOF'
-PEDIT converts splines to straight polyline segments.
-
-This is a fork of storytold/cadcraft with the fix for issue #4325: selecting several objects, including splines, asks to convert lines, arcs and splines. Yes, then a precision from 0 to 99 (default 10), replaces each spline with the same straight segments as SPLINEDIT's convert-to-polyline. A single selected spline takes the same two questions.
-
-Unsigned builds:
-- Windows x64
-- Linux x64
-- macOS Apple Silicon (arm64)
-
-Upstream: https://github.com/storytold/cadcraft
-Issue: https://github.com/storytold/cadcraft/issues/4325
-EOF
-)
+          {
+            echo "PEDIT converts splines to straight polyline segments."
+            echo
+            echo "Fork of storytold/cadcraft with the fix for issue #4325."
+            echo "Selecting several objects, including splines, asks to convert lines, arcs and splines."
+            echo "Yes, then a precision from 0 to 99 (default 10), replaces each spline with the same straight segments as SPLINEDIT convert-to-polyline."
+            echo "A single selected spline takes the same two questions."
+            echo
+            echo "Unsigned builds: Windows x64, Linux x64, macOS Apple Silicon (arm64)."
+            echo
+            echo "Upstream: https://github.com/storytold/cadcraft"
+            echo "Issue: https://github.com/storytold/cadcraft/issues/4325"
+          } > notes.md
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dist/* --clobber
           else
-            gh release create "$tag" dist/* --title "$tag" --notes "$notes"
+            gh release create "$tag" dist/* --title "$tag" --notes-file notes.md
           fi
