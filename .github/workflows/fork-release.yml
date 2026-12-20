@@ -89,12 +89,9 @@ jobs:
         run: |
           version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
           stage="cadcraft-web-${version}"
+          test -f dist/web/index.html
           mkdir -p "$stage"
-          cp -r apps/cadcraft-web/dist/* "$stage/" || cp -r apps/cadcraft-web/dist/web/* "$stage/" || true
-          # trunk outputs to dist/
-          if [ -d apps/cadcraft-web/dist ]; then
-            cp -r apps/cadcraft-web/dist/. "$stage/"
-          fi
+          cp -r dist/web/. "$stage/"
           zip -r "${stage}.zip" "$stage"
       - uses: actions/upload-artifact@v4
         with:
