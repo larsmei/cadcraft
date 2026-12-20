@@ -1,8 +1,9 @@
 name: Fork release binaries
 
 # Builds the desktop app for the three targets this fork ships: Windows x64, Linux x64 and
-# macOS Apple Silicon. The upstream release workflow needs paid macOS runners and signing
-# secrets this fork does not have, so a tag v* publishes unsigned archives instead.
+# macOS Apple Silicon, plus the browser (WebAssembly) build. The upstream release workflow
+# needs paid macOS runners and signing secrets this fork does not have, so a tag v*
+# publishes unsigned archives instead.
 on:
   push:
     tags:
@@ -71,9 +72,39 @@ jobs:
             CADCraft-*.zip
           if-no-files-found: error
 
+  web:
+    name: browser-wasm
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install trunk
+        run: cargo install trunk --locked
+      - name: Build web
+        working-directory: apps/cadcraft-web
+        run: trunk build --release
+      - name: Stage web archive
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          stage="cadcraft-web-${version}"
+          mkdir -p "$stage"
+          cp -r apps/cadcraft-web/dist/* "$stage/" || cp -r apps/cadcraft-web/dist/web/* "$stage/" || true
+          # trunk outputs to dist/
+          if [ -d apps/cadcraft-web/dist ]; then
+            cp -r apps/cadcraft-web/dist/. "$stage/"
+          fi
+          zip -r "${stage}.zip" "$stage"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-wasm
+          path: cadcraft-web-*.zip
+          if-no-files-found: error
+
   release:
     name: Publish GitHub release
-    needs: build
+    needs: [build, web]
     runs-on: ubuntu-24.04
     if: startsWith(github.ref, 'refs/tags/')
     steps:
@@ -95,7 +126,7 @@ jobs:
             echo "Yes, then a precision from 0 to 99 (default 10), replaces each spline with the same straight segments as SPLINEDIT convert-to-polyline."
             echo "A single selected spline takes the same two questions."
             echo
-            echo "Unsigned builds: Windows x64, Linux x64, macOS Apple Silicon (arm64)."
+            echo "Unsigned builds: Windows x64, Linux x64, macOS Apple Silicon (arm64), and browser (WebAssembly)."
             echo
             echo "Upstream: https://github.com/storytold/cadcraft"
             echo "Issue: https://github.com/storytold/cadcraft/issues/4325"
